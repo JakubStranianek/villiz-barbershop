@@ -1,12 +1,15 @@
 "use client"
-import Link from 'next/link'
 import { motion } from 'framer-motion'
+import GalleryTabs from '../../components/GalleryTabs'
 
 const videos = [
   { src: '/videos/vb_video.mp4', poster: '/videos/vb_video.jpg', title: 'Villiz Barbershop – video 1' },
-  { src: '/videos/vb_video2.mp4', poster: '/videos/vb_video2.jpg', title: 'Villiz Barbershop – video 2' },
-  { src: '/videos/vb_video3.mp4', poster: '/videos/vb_video3.jpg', title: 'Villiz Barbershop – video 3' },
-  { src: '/videos/vb_video4.mp4', poster: '/videos/vb_video4.jpg', title: 'Villiz Barbershop – video 4' },
+  { src: '/videos/vb_09.mp4', poster: '/videos/vb_09.jpg', title: 'Villiz Barbershop – video 2' },
+  { src: '/videos/vb_10.mp4', poster: '/videos/vb_10.jpg', title: 'Villiz Barbershop – video 3' },
+  { src: '/videos/vb_11.mp4', poster: '/videos/vb_11.jpg', title: 'Villiz Barbershop – video 4' },
+  { src: '/videos/vb_12.mp4', poster: '/videos/vb_12.jpg', title: 'Villiz Barbershop – video 5' },
+  { src: '/videos/vb_13.mp4', poster: '/videos/vb_13.jpg', title: 'Villiz Barbershop – video 6' },
+  { src: '/videos/vb_15.mp4', poster: '/videos/vb_15.jpg', title: 'Villiz Barbershop – video 7' },
 ]
 
 export default function VideoGaleria() {
@@ -46,35 +49,7 @@ export default function VideoGaleria() {
           </p>
 
           {/* Tab navigation */}
-          <div className="flex gap-3 mt-8">
-            <Link
-              href="/galeria"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                padding: '8px 24px',
-                fontSize: '12px',
-                letterSpacing: '0.06em',
-                color: 'var(--muted)',
-                border: '0.5px solid var(--line)',
-                borderRadius: '2px',
-                transition: 'color 0.2s, border-color 0.2s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--gold)'
-                e.currentTarget.style.borderColor = 'var(--line-strong)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--muted)'
-                e.currentTarget.style.borderColor = 'var(--line)'
-              }}
-            >
-              Fotky
-            </Link>
-            <Link href="/galeria/videa" className="btn-primary" style={{ fontSize: '12px', padding: '8px 24px' }}>
-              Videá
-            </Link>
-          </div>
+          <GalleryTabs active="/galeria/videa" />
         </div>
       </div>
 

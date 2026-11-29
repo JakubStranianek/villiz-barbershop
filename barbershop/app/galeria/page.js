@@ -1,21 +1,22 @@
 "use client"
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { motion } from 'framer-motion'
+import GalleryTabs from '../components/GalleryTabs'
 
 const photos = [
+  { src: '/images/villiz_benzo.JPEG', alt: 'Villiz Barbershop – podcast' },
   { src: '/images/villiz_barber_klient.jpeg', alt: 'Villiz Barbershop – klient' },
+  { src: '/villiz-barbershop-barber1.PNG', alt: 'Villiz Barbershop – barber v kresle' },
+  { src: '/prevadzka/villiz-barbershop-prevadzka5.PNG', alt: 'Villiz Barbershop – interiér' },
+  { src: '/villiz-barbershop-barber2.PNG', alt: 'Villiz Barbershop – barber na pohovke' },
   { src: '/prevadzka/villiz-barbershop-prevadzka1.PNG', alt: 'Villiz Barbershop – interiér' },
-  { src: '/prevadzka/villiz-barbershop-prevadzka2.PNG', alt: 'Villiz Barbershop – detail' },
-  { src: '/villiz-barbershop-barber2.PNG', alt: 'Villiz Barbershop – atmosféra' },
-  { src: '/prevadzka/villiz-barbershop-prevadzka4.PNG', alt: 'Strih 1' },
-  { src: '/prevadzka/villiz-barbershop-prevadzka5.PNG', alt: 'Strih 2' },
-  { src: '/prevadzka/villiz-barbershop-prevadzka6.PNG', alt: 'Strih 3' },
+  { src: '/prevadzka/villiz-barbershop-prevadzka2.PNG', alt: 'Villiz Barbershop – interiér' },
+  { src: '/prevadzka/villiz-barbershop-prevadzka4.PNG', alt: 'Villiz Barbershop – interiér' },
   { src: '/images/villiz_barber.jpeg', alt: 'Villiz Barbershop – barber' },
-  { src: '/prevadzka/villiz-barbershop-prevadzka7.PNG', alt: 'Strih 4' },
-  { src: '/prevadzka/villiz-barbershop-prevadzka8.PNG', alt: 'Strih 5' },
-  { src: '/villiz-barbershop-barber1.PNG', alt: 'Strih 6' },
+  { src: '/prevadzka/villiz-barbershop-prevadzka6.PNG', alt: 'Villiz Barbershop – interiér' },
+  { src: '/prevadzka/villiz-barbershop-prevadzka7.PNG', alt: 'Villiz Barbershop – interiér' },
+  { src: '/prevadzka/villiz-barbershop-prevadzka8.PNG', alt: 'Villiz Barbershop – interiér' },
 ]
 
 function GalleryCard({ src, alt, index }) {
@@ -98,35 +99,7 @@ export default function Galeria() {
           </p>
 
           {/* Tab navigation */}
-          <div className="flex gap-3 mt-8">
-            <Link href="/galeria" className="btn-primary" style={{ fontSize: '12px', padding: '8px 24px' }}>
-              Fotky
-            </Link>
-            <Link
-              href="/galeria/videa"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                padding: '8px 24px',
-                fontSize: '12px',
-                letterSpacing: '0.06em',
-                color: 'var(--muted)',
-                border: '0.5px solid var(--line)',
-                borderRadius: '2px',
-                transition: 'color 0.2s, border-color 0.2s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--gold)'
-                e.currentTarget.style.borderColor = 'var(--line-strong)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--muted)'
-                e.currentTarget.style.borderColor = 'var(--line)'
-              }}
-            >
-              Videá
-            </Link>
-          </div>
+          <GalleryTabs active="/galeria" />
         </div>
       </div>
 

@@ -10,6 +10,7 @@ const navigation = [
   { name: 'Cenník', href: '/#priceList' },
   { name: 'Recenzie', href: '/#recenzie' },
   { name: 'Galéria', href: '/galeria' },
+  { name: 'Insta Reels', href: '/galeria/reels' },
   { name: 'Kontakt', href: '/#kontakt' },
 ]
 
